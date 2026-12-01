@@ -7,14 +7,15 @@ import {
   CheckCircle2,
   RotateCcw,
   User,
-  Building2
+  Building2,
+  AlertCircle
 } from "lucide-react";
 import { trackContactSubmit } from "../lib/analytics";
 
 export const PREDEFINED_OBJECTS = [
   "Performance Industrielle",
   "Transformation Digitale",
-  "Création de solution web saas",
+  "Création de solutions web SaaS",
   "Junivers",
   "Autonomie",
   "Autres"
@@ -33,6 +34,7 @@ export default function ContactInvitations() {
   const [message, setMessage] = useState("");
   const [isSent, setIsSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Clé d'accès publique Web3Forms pour la transmission directe des messages reçus
   const WEB3FORMS_ACCESS_KEY = "00e1e277-2eac-4734-a38d-a0117c4b1f25";
@@ -40,6 +42,7 @@ export default function ContactInvitations() {
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
     const finalObjet =
       objetChoice === "Autres" && autrePrecision.trim()
@@ -48,7 +51,7 @@ export default function ContactInvitations() {
 
     try {
       if (WEB3FORMS_ACCESS_KEY) {
-        await fetch("https://api.web3forms.com/submit", {
+        const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -66,20 +69,30 @@ export default function ContactInvitations() {
             message: message
           })
         });
+
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.success) {
+          throw new Error(result?.message || "L'envoi du message a échoué.");
+        }
       } else {
         await new Promise((resolve) => setTimeout(resolve, 500));
       }
-    } catch (err) {
-      console.error("Erreur lors de l'envoi :", err);
-    } finally {
-      setIsSubmitting(false);
+
       setIsSent(true);
       trackContactSubmit(finalObjet, objetType);
+    } catch (err) {
+      console.error("Erreur lors de l'envoi :", err);
+      setSubmitError(
+        "Impossible d'envoyer votre message pour le moment. Vérifiez votre connexion ou contactez-moi directement sur LinkedIn."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleResetForm = () => {
     setIsSent(false);
+    setSubmitError(null);
     setNom("");
     setPrenom("");
     setEmail("");
@@ -260,7 +273,7 @@ export default function ContactInvitations() {
                     const isBlueTopic =
                       opt === "Performance Industrielle" ||
                       opt === "Transformation Digitale" ||
-                      opt === "Création de solution web saas" ||
+                      opt === "Création de solutions web SaaS" ||
                       (opt === "Autres" && objetType === "Professionnel");
                     const isSelected = objetChoice === opt;
 
@@ -325,6 +338,17 @@ export default function ContactInvitations() {
                   } focus:bg-white transition leading-relaxed`}
                 />
               </div>
+
+              {/* Message d'erreur réseau / API */}
+              {submitError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed"
+                >
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
 
               {/* Bouton Envoyer */}
               <div className="pt-2">

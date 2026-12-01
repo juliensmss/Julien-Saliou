@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Navbar, { SystemiaTab } from "./components/Navbar";
 import PortfolioView from "./components/PortfolioView";
 import ToolsSimulators from "./components/ToolsSimulators";
@@ -6,18 +6,48 @@ import ContactInvitations from "./components/ContactInvitations";
 import CookieBanner from "./components/CookieBanner";
 import { trackTabChange } from "./lib/analytics";
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<SystemiaTab>("portfolio");
+function getTabFromHash(): SystemiaTab {
+  const hash = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  if (hash === "solutions" || hash === "tools") return "tools";
+  if (hash === "contact") return "contact";
+  return "portfolio";
+}
 
-  const handleTabChange = (tab: SystemiaTab) => {
+function getHashForTab(tab: SystemiaTab): string {
+  if (tab === "tools") return "#solutions";
+  if (tab === "contact") return "#contact";
+  return "#portfolio";
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<SystemiaTab>(() => getTabFromHash());
+
+  const handleTabChange = useCallback((tab: SystemiaTab) => {
     setActiveTab(tab);
     trackTabChange(tab);
+    const targetHash = getHashForTab(tab);
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  }, []);
 
   useEffect(() => {
-    // Initial page/tab view tracking
-    trackTabChange("portfolio");
+    trackTabChange(getTabFromHash());
+
+    const handleHashChange = () => {
+      const nextTab = getTabFromHash();
+      setActiveTab(nextTab);
+      trackTabChange(nextTab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("popstate", handleHashChange);
+    };
   }, []);
 
   return (
@@ -52,8 +82,8 @@ export default function App() {
         )}
       </main>
 
-      {/* 3. Bandeau RGPD discret de gestion des cookies */}
-      <CookieBanner />
+      {/* 3. Bandeau RGPD discret de gestion des cookies & mentions légales */}
+      <CookieBanner onNavigateToContact={() => handleTabChange("contact")} />
     </div>
   );
 }

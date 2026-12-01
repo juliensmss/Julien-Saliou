@@ -135,7 +135,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
           
           <div className="flex flex-wrap items-center gap-2 pt-1 font-sans">
             {[
-              "Ingénieur Sénior",
+              "Ingénieur Senior",
               "+15 ans d'expérience (Industrie & Conseil)",
               "Expert Industrie, Énergie & Transformation Digitale",
               "Lean Six Sigma Black Belt",
@@ -205,7 +205,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             </p>
             <p className="text-[11px] font-mono text-emerald-500/90 flex items-center gap-1">
               <span>👉</span>
-              <span>Cliquez sur un site souligné pour ouvrir directement son dossier projet technique.</span>
+              <span>Cliquez sur un site ci-dessous pour ouvrir directement son dossier projet technique.</span>
             </p>
 
             <ul className={`space-y-4 text-xs sm:text-sm ${themeText} list-none pl-1`}>
@@ -270,7 +270,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             <div>
               <h3 className={`text-base sm:text-lg font-bold ${themeTitle} tracking-tight flex items-center gap-2 p-1 ${themeHover} rounded transition duration-200`}>
                 <span className="shrink-0 text-amber-500">💡</span>
-                <span className="text-black font-extrabold">2021 — 2026 (~ 5 ans) : Conseil Sénior</span>
+                <span className="text-black font-extrabold">2021 — 2026 (~ 5 ans) : Conseil Senior</span>
               </h3>
               <div className="pl-1 mt-0.5">
                 <span className="text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase tracking-wider inline-block">
@@ -299,7 +299,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Danone OEE"
                   >
-                    🔹 Danone (MES/OEE) | 2024 (4 mois) ↗
+                    🔹 Danone (MES/OEE) | 2024 (6 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Numérisation de reporting et contextualisation de données OSIsoft PI sur 13 lignes de production.
@@ -314,7 +314,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet TotalEnergies ISO 50001"
                   >
-                    🔹 TotalEnergies (ISO 50001) | 2022 - 2023 (1 an) ↗
+                    🔹 TotalEnergies (ISO 50001) | 2022 - 2023 (2 ans) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Déploiement international de l'offre d'accompagnement certifiable ISO 50001 (6 filiales).
@@ -359,7 +359,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Cadrage Thales"
                   >
-                    🔹 Thales (Schéma Directeur MES) | 2023 (4 mois) ↗
+                    🔹 Thales (Schéma Directeur MES) | 2023 (6 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Étude Fit-to-Standard pour le déploiement d’un MES européen de pointe Aéro & Défense.
@@ -374,7 +374,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
           </div>
         </div>
 
-        {/* 6b. Full-width block: 2025 à ce jour : Création de solution Web */}
+        {/* 6b. Full-width block: 2025 à ce jour : Création de solutions Web */}
         <div 
           className="mt-8 sm:mt-10 py-2 text-center" 
           id="web-solutions-block"
@@ -384,7 +384,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 <span className="shrink-0 text-lg">✨</span>
                 <h3 className={`text-base sm:text-lg font-bold ${themeTitle} tracking-tight`}>
-                  2025 à ce jour : Création de solution Web
+                  2025 à ce jour : Création de solutions Web
                 </h3>
                 <span className="text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wider inline-block">
                   Solutions Web & SaaS
@@ -440,63 +440,91 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
               </div>
             </div>
 
-            {/* Right: Actions */}
-            <div className="flex items-center gap-3">
-              {searchQuery && (
-                <span className="text-emerald-600 font-mono text-[11px] font-semibold">
-                  {filteredProjects.length} résultat(s)
+            {/* Right: Interactive Search Field */}
+            <div className="flex items-center gap-2.5">
+              {(searchQuery || projectFilter !== "all") && (
+                <span className="text-emerald-600 font-mono text-[11px] font-semibold whitespace-nowrap">
+                  {filteredProjects.length} projet{filteredProjects.length > 1 ? "s" : ""}
                 </span>
               )}
-              <span className={`${themeHover} p-1 rounded cursor-pointer transition flex items-center gap-1`}>
-                <Filter className="h-3.5 w-3.5" />
-                <span>Filter</span>
-              </span>
-              <span className={`${themeHover} p-1 rounded cursor-pointer transition flex items-center gap-1`}>
-                <ArrowUpDown className="h-3.5 w-3.5" />
-                <span>Sort</span>
-              </span>
-              <span className={`${themeHover} p-1 rounded cursor-pointer transition`}>
-                <Search className="h-3.5 w-3.5" />
-              </span>
+              <div className="relative w-full sm:w-52">
+                <Search className="h-3.5 w-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Rechercher un projet..."
+                  aria-label="Rechercher un projet"
+                  className={`w-full pl-8 pr-7 py-1 rounded-md border ${themeCardBorder} ${themeCardBg} text-xs ${themeText} placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition`}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Effacer la recherche"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
           {/* Card database grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="gallery-grid">
-            {filteredProjects.map((p) => (
-              <div
-                key={p.id}
-                onClick={() => handleOpenProject(p)}
-                className={`group rounded-lg border ${themeCardBorder} ${themeCardBg} overflow-hidden cursor-pointer ${themeCardHover} transition-all duration-200 flex flex-col h-full`}
-                id={`project-card-${p.id}`}
+          {filteredProjects.length === 0 ? (
+            <div className={`rounded-xl border ${themeCardBorder} ${themeCardBg} p-8 text-center space-y-2`}>
+              <p className={`text-sm font-medium ${themeTitle}`}>
+                Aucun projet ne correspond à votre recherche.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setProjectFilter("all");
+                }}
+                className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 underline cursor-pointer"
               >
-                {/* Image Header with fallback placeholder image if needed */}
-                <div className="h-[140px] bg-slate-100 overflow-hidden relative">
-                  <SmartImage
-                    projectId={p.id}
-                    initialSrc={p.image}
-                    alt={p.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                  />
-                  {/* Subtle info line */}
-                  <span className="absolute top-2 left-2 bg-white/95 text-slate-700 border border-slate-200 shadow-xs rounded px-1.5 py-0.5 text-[9px] font-mono">
-                    {p.duration}
-                  </span>
-                </div>
+                Réinitialiser les filtres
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="gallery-grid">
+              {filteredProjects.map((p) => (
+                <div
+                  key={p.id}
+                  onClick={() => handleOpenProject(p)}
+                  className={`group rounded-lg border ${themeCardBorder} ${themeCardBg} overflow-hidden cursor-pointer ${themeCardHover} transition-all duration-200 flex flex-col h-full`}
+                  id={`project-card-${p.id}`}
+                >
+                  {/* Image Header with fallback placeholder image if needed */}
+                  <div className="h-[140px] bg-slate-100 overflow-hidden relative">
+                    <SmartImage
+                      projectId={p.id}
+                      initialSrc={p.image}
+                      alt={p.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                    {/* Subtle info line */}
+                    <span className="absolute top-2 left-2 bg-white/95 text-slate-700 border border-slate-200 shadow-xs rounded px-1.5 py-0.5 text-[9px] font-mono">
+                      {p.duration}
+                    </span>
+                  </div>
 
-                {/* Notion Card Title underneath */}
-                <div className="p-3 flex flex-col justify-between flex-grow min-h-[75px]" id={`card-heading-${p.id}`}>
-                  <h4 className={`text-xs sm:text-[13px] font-semibold ${themeTitle} leading-tight group-hover:text-emerald-505 transition-colors line-clamp-2`}>
-                    {getNotionCardTitle(p)}
-                  </h4>
-                  <div className={`mt-2 flex items-center gap-1.5 text-[10px] ${themeTextMuted} font-mono`}>
-                    <MapPin className="h-3 w-3 text-emerald-500 shrink-0" />
-                    <span className="truncate">{p.location}</span>
+                  {/* Notion Card Title underneath */}
+                  <div className="p-3 flex flex-col justify-between flex-grow min-h-[75px]" id={`card-heading-${p.id}`}>
+                    <h4 className={`text-xs sm:text-[13px] font-semibold ${themeTitle} leading-tight group-hover:text-emerald-600 transition-colors line-clamp-2`}>
+                      {getNotionCardTitle(p)}
+                    </h4>
+                    <div className={`mt-2 flex items-center gap-1.5 text-[10px] ${themeTextMuted} font-mono`}>
+                      <MapPin className="h-3 w-3 text-emerald-500 shrink-0" />
+                      <span className="truncate">{p.location}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* 8. Toggle List block: Compétences & Expertises */}

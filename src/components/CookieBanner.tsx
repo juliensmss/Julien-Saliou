@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { Cookie, ShieldCheck, X } from "lucide-react";
+import { Cookie, ShieldCheck, X, Scale } from "lucide-react";
 import { getStoredConsent, updateGAConsent } from "../lib/analytics";
+import LegalModal from "./LegalModal";
 
-export default function CookieBanner() {
+interface CookieBannerProps {
+  onNavigateToContact?: () => void;
+}
+
+export default function CookieBanner({ onNavigateToContact }: CookieBannerProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [hasAnswered, setHasAnswered] = useState(true);
+  const [isLegalOpen, setIsLegalOpen] = useState(false);
 
   useEffect(() => {
     const consent = getStoredConsent();
@@ -56,7 +62,7 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={handleDecline}
-                  className="text-slate-400 hover:text-slate-600 p-1 -mr-1 rounded-lg transition"
+                  className="text-slate-400 hover:text-slate-600 p-1 -mr-1 rounded-lg transition cursor-pointer"
                   aria-label="Fermer et refuser"
                   title="Fermer"
                 >
@@ -65,7 +71,14 @@ export default function CookieBanner() {
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed">
-                Ce site utilise <strong>Google Analytics</strong> (ID anonymisé) afin d'analyser la fréquentation et perfectionner l'expérience de navigation, dans le respect de votre vie privée (RGPD).
+                Ce site utilise <strong>Google Analytics</strong> (ID anonymisé) afin d'analyser la fréquentation et perfectionner l'expérience de navigation, dans le respect de votre vie privée (RGPD).{" "}
+                <button
+                  type="button"
+                  onClick={() => setIsLegalOpen(true)}
+                  className="underline text-slate-700 hover:text-emerald-700 font-medium cursor-pointer"
+                >
+                  En savoir plus
+                </button>
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-2">
@@ -89,18 +102,35 @@ export default function CookieBanner() {
         </div>
       )}
 
-      {/* Petit déclencheur discret en pied de page pour rouvrir si souhaité */}
+      {/* Petits déclencheurs discrets en pied de page pour cookies & mentions légales */}
       {hasAnswered && !isVisible && (
-        <button
-          type="button"
-          onClick={handleOpenPreferences}
-          className="fixed bottom-3 left-3 z-40 text-[11px] font-mono text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer opacity-70 hover:opacity-100"
-          title="Modifier mes préférences de cookies"
-        >
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Gestion des cookies</span>
-        </button>
+        <div className="fixed bottom-3 left-3 z-40 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleOpenPreferences}
+            className="text-[11px] font-mono text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer opacity-75 hover:opacity-100"
+            title="Modifier mes préférences de cookies"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Cookies</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsLegalOpen(true)}
+            className="text-[11px] font-mono text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer opacity-75 hover:opacity-100"
+            title="Consulter les mentions légales et la politique de confidentialité"
+          >
+            <Scale className="w-3.5 h-3.5 text-slate-500" />
+            <span>Mentions légales</span>
+          </button>
+        </div>
       )}
+
+      <LegalModal
+        isOpen={isLegalOpen}
+        onClose={() => setIsLegalOpen(false)}
+        onNavigateToContact={onNavigateToContact}
+      />
     </>
   );
 }

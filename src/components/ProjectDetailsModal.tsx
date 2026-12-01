@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import { Project } from "../types";
 import { motion, AnimatePresence } from "motion/react";
 import SmartImage from "./SmartImage";
@@ -127,6 +127,25 @@ interface ProjectDetailsModalProps {
 }
 
 export default function ProjectDetailsModal({ project, onClose, isDarkMode = false }: ProjectDetailsModalProps) {
+  useEffect(() => {
+    if (!project) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [project, onClose]);
+
   const mBg = isDarkMode ? "bg-neutral-900 text-neutral-100" : "bg-white text-[#37352f]";
   const mBorder = isDarkMode ? "border-neutral-800" : "border-neutral-200";
   const mTextMuted = isDarkMode ? "text-neutral-500" : "text-neutral-400";
@@ -166,8 +185,11 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
           >
             {/* Top Close Button */}
             <button
+              type="button"
               onClick={onClose}
-              className={`absolute top-4 right-4 z-20 rounded-full border ${mCloseBtn} p-2 transition`}
+              aria-label="Fermer la fiche projet"
+              title="Fermer (Échap)"
+              className={`absolute top-4 right-4 z-20 rounded-full border ${mCloseBtn} p-2 transition cursor-pointer`}
               id="close-button"
             >
               <X className="h-5 w-5" />
