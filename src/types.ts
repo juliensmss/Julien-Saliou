@@ -6,12 +6,19 @@ export interface Project {
   location: string;
   category: "all" | "digital" | "energy" | "lean" | "critical" | "ia" | string;
   image: string;
+  detailImage?: string;
+  detailImageCaption?: string;
   summary: string;
   presentation: string;
   methodology: string[];
   results: {
     kpis: string[];
     details: string[];
+  };
+  resultDetailImage?: {
+    afterIndex: number;
+    src: string;
+    alt?: string;
   };
 }
 

@@ -48,6 +48,7 @@ export const PROJECTS: Project[] = [
     location: "CNPE Paluel (France/Normandie)",
     category: "energy",
     image: "/edf.png",
+    detailImage: "/assets/aistudio/image_ea88404b.png",
     summary: "Interventions & Coordination Technique en Automatisme pour garantir la disponibilité et la fiabilité des systèmes de contrôle-commande de la centrale nucléaire.",
     presentation: "En tant que Coordinateur Technique en Automatisme, ma mission consistait à garantir la disponibilité et la fiabilité des systèmes de contrôle-commande et des automatismes industriels du site. Dans un environnement à haute criticité où la sûreté nucléaire est la priorité absolue, j'ai assuré le pilotage des interventions techniques et la résolution de problématiques complexes.",
     methodology: [
@@ -75,6 +76,7 @@ export const PROJECTS: Project[] = [
     location: "Bordeaux & 14 sites de production (France/Aquitaine)",
     category: "energy",
     image: "/LGCF.jpg",
+    detailImage: "/assets/aistudio/image_2e1fa85b.png",
     summary: "Déploiement d'une architecture IoT de supervision énergétique multi-site et accompagnement vers la certification ISO 50001.",
     presentation: "Dans un contexte de forte volonté de réduction de l'empreinte carbone, j'ai piloté le déploiement d'une architecture numérique permettant de monitorer et d'optimiser la consommation énergétique du groupe Les Grands Chais De France. L'enjeu était de transformer des données brutes provenant de sites hétérogènes en indicateurs de performance exploitables pour la certification ISO 50001. De par cette expérience, est né UniSme pour simplifier et booster la démarche ISO 50001 et le Système de Management de l'Énergie (SMEn).",
     methodology: [
@@ -101,6 +103,7 @@ export const PROJECTS: Project[] = [
     location: "Danone Pays de Bray (France/Normandie)",
     category: "digital",
     image: "/danone.png",
+    detailImage: "/assets/aistudio/image_ee304fd5.png",
     summary: "Numérisation de reporting et contextualisation de données via OSIsoft PI System sur 13 lignes de production laitières (Produits laitiers frais).",
     presentation: "L'objectif de ce projet était de numériser et contextualiser les données de production pour remplacer l'ancien système de saisie manuelle. J'ai piloté le développement d'une solution basée sur la technologie OSIsoft PI pour capturer, filtrer et visualiser les indicateurs de performance (KPI) en temps réel sur 13 lignes de production, en commençant par une ligne pilote stratégique.",
     methodology: [
@@ -142,6 +145,11 @@ export const PROJECTS: Project[] = [
         "Pilotage de la Performance : Standardisation des méthodes de reporting énergétique à l'échelle mondiale pour la branche Exploration-Production du Groupe.",
         "Leadership Transverse : Animation d'un réseau d'experts permettant une capitalisation efficace des bonnes pratiques entre les différentes zones géographiques."
       ]
+    },
+    resultDetailImage: {
+      afterIndex: 0,
+      src: "/assets/aistudio/image_903f8a42.png",
+      alt: "Localisation internationale des entités TotalEnergies accompagnées ISO 50001"
     }
   },
   {
@@ -173,6 +181,7 @@ export const PROJECTS: Project[] = [
     location: "Thales (Europe)",
     category: "digital",
     image: "/mes-thales.png",
+    detailImage: "/assets/aistudio/image_57b3ca90.png",
     summary: "Schéma directeur et étude Fit-to-Standard pour le cadrage du déploiement d'un progiciel MES européen (Défense & Aéro).",
     presentation: "En tant que Consultant Senior Transformation Digitale, ma mission a consisté à cadrer le déploiement d’un MES (Manufacturing Execution System) sur des sites en forte croissance, en réalisant des analyses \"Fit to Standard\" pour aligner les processus locaux sur les standards du MES Groupe. L'objectif prioritaire a été de simplifier les flux de travail des collaborateurs en production et qualité, en transformant les contraintes techniques en outils intuitifs et performants.",
     methodology: [

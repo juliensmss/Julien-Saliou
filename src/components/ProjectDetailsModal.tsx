@@ -1,7 +1,124 @@
+import { Fragment } from "react";
 import { Project } from "../types";
 import { motion, AnimatePresence } from "motion/react";
 import SmartImage from "./SmartImage";
 import { X, MapPin, Calendar, Award, CheckCircle, TrendingUp, Info } from "lucide-react";
+
+const FLAG_EMOJI_TO_CODE: Record<string, string> = {
+  "🇫🇷": "FR",
+  "🇶🇦": "QA",
+  "🇳🇬": "NG",
+  "🇦🇴": "AO",
+  "🇨🇬": "CG",
+  "🇩🇰": "DK",
+};
+
+function CountryFlag({ code }: { code: string }) {
+  const baseClass = "inline-block w-[18px] h-[12px] rounded-[2px] border border-black/15 align-[-1px] shrink-0 shadow-[0_0_1px_rgba(0,0,0,0.1)]";
+
+  switch (code) {
+    case "FR":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau France">
+          <rect width="6" height="12" x="0" fill="#002395" />
+          <rect width="6" height="12" x="6" fill="#FFFFFF" />
+          <rect width="6" height="12" x="12" fill="#ED2939" />
+        </svg>
+      );
+    case "QA":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau Qatar">
+          <rect width="18" height="12" fill="#8A1538" />
+          <polygon
+            fill="#FFFFFF"
+            points="0,0 5,0 6.8,1 5,2 6.8,3 5,4 6.8,5 5,6 6.8,7 5,8 6.8,9 5,10 6.8,11 5,12 0,12"
+          />
+        </svg>
+      );
+    case "NG":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau Nigeria">
+          <rect width="6" height="12" x="0" fill="#008751" />
+          <rect width="6" height="12" x="6" fill="#FFFFFF" />
+          <rect width="6" height="12" x="12" fill="#008751" />
+        </svg>
+      );
+    case "AO":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau Angola">
+          <rect width="18" height="6" y="0" fill="#CC092F" />
+          <rect width="18" height="6" y="6" fill="#000000" />
+          <circle cx="9" cy="6" r="2.2" fill="none" stroke="#FFCB00" strokeWidth="0.9" strokeDasharray="3.8 1.4" />
+          <path d="M7.8 7.4 L10.6 5.2" stroke="#FFCB00" strokeWidth="0.9" strokeLinecap="round" />
+          <circle cx="9" cy="5.5" r="0.65" fill="#FFCB00" />
+        </svg>
+      );
+    case "CG":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau Congo">
+          <rect width="18" height="12" fill="#FBDE4A" />
+          <polygon points="0,0 12,0 0,12" fill="#009543" />
+          <polygon points="18,12 6,12 18,0" fill="#DC241F" />
+        </svg>
+      );
+    case "DK":
+      return (
+        <svg viewBox="0 0 18 12" className={baseClass} aria-label="Drapeau Danemark">
+          <rect width="18" height="12" fill="#C8102E" />
+          <rect width="2.2" height="12" x="5.2" fill="#FFFFFF" />
+          <rect width="18" height="2.2" y="4.9" fill="#FFFFFF" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+function renderTextWithFlags(text: string) {
+  const parts = text.split(/(🇫🇷|🇶🇦|🇳🇬|🇦🇴|🇨🇬|🇩🇰)/g);
+  return parts.map((part, idx) => {
+    const code = FLAG_EMOJI_TO_CODE[part];
+    if (code) {
+      return (
+        <Fragment key={idx}>
+          <CountryFlag code={code} />
+        </Fragment>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
+function renderResultDetail(detail: string, isDarkMode: boolean) {
+  const lines = detail.split("\n");
+  if (lines.length === 1) {
+    return <span>{renderTextWithFlags(detail)}</span>;
+  }
+
+  const [intro, ...subItems] = lines;
+  return (
+    <>
+      <span>{renderTextWithFlags(intro)}</span>
+      <div className="mt-2.5 flex flex-wrap gap-2 pl-1">
+        {subItems.map((line, i) => {
+          const cleanLine = line.replace(/^\s*•\s*/, "");
+          return (
+            <span
+              key={i}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-medium ${
+                isDarkMode
+                  ? "border-neutral-700 bg-neutral-800/70 text-neutral-200"
+                  : "border-neutral-200 bg-neutral-50 text-neutral-800"
+              }`}
+            >
+              {renderTextWithFlags(cleanLine)}
+            </span>
+          );
+        })}
+      </div>
+    </>
+  );
+}
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -152,6 +269,24 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
                 </div>
               </div>
 
+              {/* Optional Field / Illustration Photo */}
+              {project.detailImage && (
+                <div className="pt-2">
+                  <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
+                    <img
+                      src={project.detailImage}
+                      alt={`${project.title} — ${project.client}`}
+                      className="w-full h-auto block object-cover"
+                    />
+                  </div>
+                  {project.detailImageCaption && (
+                    <p className={`mt-2 text-xs ${mTextSubtle} text-center italic`}>
+                      {project.detailImageCaption}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Quantified High KPIs and Results */}
               <div className={`space-y-4 border-t ${mBorderMuted} pt-6`}>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono flex items-center gap-2">
@@ -174,9 +309,22 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
                 {/* Performance Bullet Lists */}
                 <ul className={`space-y-2.5 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} pl-1 list-disc list-inside`}>
                   {project.results.details.map((detail, idx) => (
-                    <li key={idx} className="leading-relaxed marker:text-emerald-500">
-                      {detail}
-                    </li>
+                    <Fragment key={idx}>
+                      <li className="leading-relaxed marker:text-emerald-500">
+                        {renderResultDetail(detail, isDarkMode)}
+                      </li>
+                      {project.resultDetailImage && project.resultDetailImage.afterIndex === idx && (
+                        <li className="list-none my-4">
+                          <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
+                            <img
+                              src={project.resultDetailImage.src}
+                              alt={project.resultDetailImage.alt || `${project.title} — ${project.client}`}
+                              className="w-full h-auto block object-cover"
+                            />
+                          </div>
+                        </li>
+                      )}
+                    </Fragment>
                   ))}
                 </ul>
               </div>
@@ -189,7 +337,7 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
                   De par cette expérience, est né <strong className="text-emerald-400 font-semibold">UniSme</strong> pour simplifier et booster la démarche ISO 50001 et le Système de Management de l'Énergie (SMEn).
                 </p>
                 <span className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-800 border border-neutral-700 text-emerald-400 font-semibold text-xs">
-                  <span>À venir prochainement</span>
+                  <span>Déploiement à venir</span>
                 </span>
               </div>
             )}

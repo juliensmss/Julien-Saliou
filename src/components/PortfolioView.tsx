@@ -133,13 +133,26 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             Portfolio : Julien Saliou
           </h1>
           
-          <div className={`text-sm sm:text-[15px] ${themeTextMuted} leading-relaxed space-y-1 font-sans`}>
-            <p className={`font-semibold ${themeTitle}`}>
-              Ingénieur Sénior • +15 ans d'expérience (Industrie & Conseil) • Expert Industrie, Énergie & Transformation Digitale • Lean Six Sigma Black Belt 
-            </p>
-            <p className="font-mono text-xs text-emerald-500 font-semibold tracking-wider">
-              +15 ans d'expérience (Industrie & Conseil)
-            </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1 font-sans">
+            {[
+              "Ingénieur Sénior",
+              "+15 ans d'expérience (Industrie & Conseil)",
+              "Expert Industrie, Énergie & Transformation Digitale",
+              "Lean Six Sigma Black Belt",
+              "Créateur de solutions web",
+              "Fondateur de Junivers"
+            ].map((item) => (
+              <span
+                key={item}
+                className={`inline-flex items-center px-3 py-1 rounded-md border text-xs sm:text-[13px] font-medium ${
+                  isDarkMode
+                    ? "border-neutral-700 bg-neutral-900 text-neutral-200"
+                    : "border-neutral-200 bg-neutral-50 text-neutral-800"
+                }`}
+              >
+                {item}
+              </span>
+            ))}
           </div>
 
           <div className={`border-b ${themeBorder} pt-4`} />
@@ -900,10 +913,6 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
               <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 transition-colors" />
             </a>
           </div>
-
-          <p className="text-[11px] font-mono text-slate-400 pt-3">
-            Julien Saliou • Ingénieur Généraliste • Performance Industrielle & Énergétique
-          </p>
         </div>
       </div>
 
