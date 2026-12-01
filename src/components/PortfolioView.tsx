@@ -29,7 +29,7 @@ import { PROJECTS } from "../data";
 import ProjectDetailsModal from "./ProjectDetailsModal";
 import SmartImage, { SmartProfileImage, SmartCoverImage } from "./SmartImage";
 import { Project } from "../types";
-import { trackProjectView, trackUnismeClick } from "../lib/analytics";
+import { trackProjectView } from "../lib/analytics";
 
 interface PortfolioViewProps {
   onNavigateToContact?: () => void;
@@ -304,7 +304,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     🔹 TotalEnergies (ISO 50001) | 2022 - 2023 (1 an) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
-                    Déploiement international de l'offre d'accompagnement certifiable ISO 50001 (6 filiales). De par cette expérience, est né <a href="https://unisme.juliensaliou.com/" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.stopPropagation(); trackUnismeClick("career_totalenergies"); }} className="text-emerald-600 hover:underline font-semibold inline-flex items-center gap-0.5">UniSme ↗</a> pour la maîtrise du SMÉ et des consommations énergétiques.
+                    Déploiement international de l'offre d'accompagnement certifiable ISO 50001 (6 filiales).
                   </span>
                 </li>
                 <li className="space-y-1">

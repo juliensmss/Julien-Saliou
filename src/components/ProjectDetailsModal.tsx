@@ -2,7 +2,6 @@ import { Project } from "../types";
 import { motion, AnimatePresence } from "motion/react";
 import SmartImage from "./SmartImage";
 import { X, MapPin, Calendar, Award, CheckCircle, TrendingUp, Info } from "lucide-react";
-import { trackUnismeClick } from "../lib/analytics";
 
 interface ProjectDetailsModalProps {
   project: Project | null;
@@ -187,17 +186,11 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
             {(project.id === "totalenergies" || project.id === "lgcf") && (
               <div className="bg-neutral-900 border-t border-neutral-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-normal">
-                  De par cette expérience, est né <strong className="text-emerald-400 font-semibold">UniSme</strong> pour permettre aux professionnels de maîtriser leur SMÉ et leurs consommations énergétiques.
+                  De par cette expérience, est né <strong className="text-emerald-400 font-semibold">UniSme</strong> pour simplifier et booster la démarche ISO 50001 et le Système de Management de l'Énergie (SMEn).
                 </p>
-                <a
-                  href="https://unisme.juliensaliou.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackUnismeClick("modal_footer_" + project.id)}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-sm cursor-pointer"
-                >
-                  <span>Accéder à UniSme ↗</span>
-                </a>
+                <span className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-800 border border-neutral-700 text-emerald-400 font-semibold text-xs">
+                  <span>À venir prochainement</span>
+                </span>
               </div>
             )}
 
