@@ -12,6 +12,7 @@ export default function App() {
   const handleTabChange = (tab: SystemiaTab) => {
     setActiveTab(tab);
     trackTabChange(tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {

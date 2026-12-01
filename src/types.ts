@@ -1,3 +1,18 @@
+export interface SubProject {
+  number: number;
+  tag: string;
+  title: string;
+  duration: string;
+  environment: string;
+  location: string;
+  context: string;
+  methodology: string[];
+  results: {
+    kpis: string[];
+    details: string[];
+  };
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,6 +35,8 @@ export interface Project {
     src: string;
     alt?: string;
   };
+  subProjectsIntro?: string;
+  subProjects?: SubProject[];
 }
 
 export interface Experience {

@@ -203,35 +203,68 @@ export const PROJECTS: Project[] = [
     id: "log-brewery",
     title: "Projets Lean & Lean Six Sigma",
     client: "Brasserie B&B & Usine Aéronautique",
-    duration: "1 mois / 4 mois",
+    duration: "3 semaines / 4 mois",
     location: "France (Plateforme logistique & Lyon)",
     category: "lean",
     image: "/log-brewery.jpg",
     summary: "Ce volet regroupe deux projets majeurs d'excellence opérationnelle : l'optimisation Lean des flux de transit de camions et la réduction de variabilité d'usinage de précision via la méthodologie Six Sigma (DMAIC).",
-    presentation: "Ce volet rassemble deux projets majeurs d'excellence opérationnelle et d'amélioration continue :\n\n### 1 - Optimisation de flux logistique - Brasserie B&B\n• Durée : 3 semaines.\n• Environnement : Secteur Agroalimentaire (Logistique & Distribution).\n• Lieu : Site de production et plateforme logistique.\n\nPrésentation de la mission : Dans un contexte de forte croissance (pic de demande lié à la coupe du monde), la brasserie était confrontée à une saturation de ses quais, limitant les expéditions à 120 camions/jour pour un besoin de 150. L'enjeu était d'augmenter la capacité de chargement de 25% sans investissement lourd, en éliminant les gaspillages et en optimisant l'efficience opérationnelle des caristes.\n\n---\n\n### 2 - Optimisation de procédé d’usinage (Méthodologie Six Sigma)\n• Durée : 4 mois.\n• Environnement : Secteur Industriel / Usinage de précision.\n• Lieu : Lyon, France.\n\nPrésentation de la mission : Dans le cadre de l'amélioration de la qualité de production, l'objectif était d'analyser et de réduire la variabilité du diamètre de perçage (Y) sur une ligne de production. La mission consistait à identifier, parmi de nombreux facteurs d'influence qualitatifs et quantitatifs (X), ceux ayant un impact significatif sur la conformité des pièces afin de stabiliser le procédé et d'atteindre les objectifs de capabilité machine.",
-    methodology: [
-      "1 [Lean] Analyse de Déroulement (AD) : Observation terrain et chronométrage des cycles complets pour quantifier la Valeur Ajoutée (VA) et identifier les activités à Non-Valeur Ajoutée (NVA).",
-      "1 [Lean] Cartographie des gaspillages : Identification des causes d'inefficience (attentes administratives, déplacements à vide, doubles manipulations de palettes).",
-      "1 [Lean] Réingénierie du processus : Mise en place d'une zone tampon pour dissocier le déchargement du quai du stockage final, et synchronisation des flux documentaires (BL, factures) dès l'arrivée du chauffeur.",
-      "1 [Lean] Optimisation matérielle : Préconisation de l'utilisation de chariots à doubles fourches pour diviser par deux le nombre de trajets lors de la manutention des palettes vides et pleines.",
-      "2 [Six Sigma] Étude de la normalité : Analyse statistique des données via le test du Khi-deux et construction d'histogrammes pour vérifier la distribution de la production.",
-      "2 [Six Sigma] Analyse de capabilité : Calcul des indices de capabilité machine (Z, Cp, Cpk) pour quantifier la dispersion et le centrage du procédé par rapport aux tolérances (9.97 mm / 10.03 mm).",
-      "2 [Six Sigma] Étude de corrélation : Analyse des variables quantitatives (vitesse d'avance, rotation du foret) via le coefficient de Bravais-Pearson pour déterminer leur influence réelle sur le diamètre final.",
-      "2 [Six Sigma] Tests d'hypothèses : Réalisation de tests de comparaison de moyennes (Student) et de variances (Fisher) sur les variables qualitatives (type de matière, affûtage, bridage, opérateur) pour isoler les causes racines de dispersion."
-    ],
+    presentation: "Ce volet rassemble deux projets majeurs d'excellence opérationnelle et d'amélioration continue.",
+    methodology: [],
     results: {
       kpis: ["Réduction Lead Time (90 min)", "Capacité 150 camions/j", "Facteurs critiques identifiés", "Stabilisation Six Sigma"],
-      details: [
-        "1 [Lean] Réduction du Lead Time : Diminution drastique du temps de traversée global des camions sur site (gain cible de 90 min de NVA).",
-        "1 [Lean] Amélioration de l'efficience : Augmentation du taux de VA du processus cariste via la réduction des distances parcourues (passage de 40m à 10m par trajet cible).",
-        "1 [Lean] Capacité de production : Sécurisation de l'objectif de 150 camions expédiés par jour, permettant de répondre à 100% de la demande marché et d'éliminer les ruptures.",
-        "1 [Lean] Pilotage visuel & rituels : Installation d'un management visuel aux quais (heures cibles d'arrivée/départ) et mise en place de points 'Top 5' pour traiter les écarts en temps réel.",
-        "2 [Six Sigma] Identification des facteurs critiques : Mise en évidence de l'impact majeur de l'affûtage du foret et de la nature de la matière (Aluminium vs Titane) sur la dispersion du diamètre.",
-        "2 [Six Sigma] Élimination des variables non-influentes : Validation statistique de l'absence d'impact significatif des paramètres de coupe (vitesse et rotation) et du pointage sur la qualité du perçage.",
-        "2 [Six Sigma] Optimisation du procédé : Recommandation stratégique d'écarter les anciens affûtages et de modifier les méthodes de bridage (privilégier le bridage 4 au détriment du bridage 1) pour gagner en répétabilité.",
-        "2 [Six Sigma] Aide à la décision : Fourniture d'un plan d'action concret pour réduire les non-conformités et stabiliser le centrage de la production vers la valeur cible."
-      ]
-    }
+      details: []
+    },
+    subProjectsIntro: "Ce volet rassemble deux projets majeurs d'excellence opérationnelle et d'amélioration continue :",
+    subProjects: [
+      {
+        number: 1,
+        tag: "Lean",
+        title: "Optimisation de flux logistique — Brasserie B&B",
+        duration: "3 semaines",
+        environment: "Secteur Agroalimentaire (Logistique & Distribution)",
+        location: "Site de production et plateforme logistique",
+        context: "Dans un contexte de forte croissance (pic de demande lié à la coupe du monde), la brasserie était confrontée à une saturation de ses quais, limitant les expéditions à 120 camions/jour pour un besoin de 150. L'enjeu était d'augmenter la capacité de chargement de 25% sans investissement lourd, en éliminant les gaspillages et en optimisant l'efficience opérationnelle des caristes.",
+        methodology: [
+          "Analyse de Déroulement (AD) : Observation terrain et chronométrage des cycles complets pour quantifier la Valeur Ajoutée (VA) et identifier les activités à Non-Valeur Ajoutée (NVA).",
+          "Cartographie des gaspillages : Identification des causes d'inefficience (attentes administratives, déplacements à vide, doubles manipulations de palettes).",
+          "Réingénierie du processus : Mise en place d'une zone tampon pour dissocier le déchargement du quai du stockage final, et synchronisation des flux documentaires (BL, factures) dès l'arrivée du chauffeur.",
+          "Optimisation matérielle : Préconisation de l'utilisation de chariots à doubles fourches pour diviser par deux le nombre de trajets lors de la manutention des palettes vides et pleines."
+        ],
+        results: {
+          kpis: ["Réduction Lead Time (90 min)", "Capacité 150 camions/j"],
+          details: [
+            "Réduction du Lead Time : Diminution drastique du temps de traversée global des camions sur site (gain cible de 90 min de NVA).",
+            "Amélioration de l'efficience : Augmentation du taux de VA du processus cariste via la réduction des distances parcourues (passage de 40m à 10m par trajet cible).",
+            "Capacité de production : Sécurisation de l'objectif de 150 camions expédiés par jour, permettant de répondre à 100% de la demande marché et d'éliminer les ruptures.",
+            "Pilotage visuel & rituels : Installation d'un management visuel aux quais (heures cibles d'arrivée/départ) et mise en place de points 'Top 5' pour traiter les écarts en temps réel."
+          ]
+        }
+      },
+      {
+        number: 2,
+        tag: "Six Sigma",
+        title: "Optimisation de procédé d’usinage (Méthodologie Six Sigma)",
+        duration: "4 mois",
+        environment: "Secteur Industriel / Usinage de précision",
+        location: "Lyon, France",
+        context: "Dans le cadre de l'amélioration de la qualité de production, l'objectif était d'analyser et de réduire la variabilité du diamètre de perçage (Y) sur une ligne de production. La mission consistait à identifier, parmi de nombreux facteurs d'influence qualitatifs et quantitatifs (X), ceux ayant un impact significatif sur la conformité des pièces afin de stabiliser le procédé et d'atteindre les objectifs de capabilité machine.",
+        methodology: [
+          "Étude de la normalité : Analyse statistique des données via le test du Khi-deux et construction d'histogrammes pour vérifier la distribution de la production.",
+          "Analyse de capabilité : Calcul des indices de capabilité machine (Z, Cp, Cpk) pour quantifier la dispersion et le centrage du procédé par rapport aux tolérances (9.97 mm / 10.03 mm).",
+          "Étude de corrélation : Analyse des variables quantitatives (vitesse d'avance, rotation du foret) via le coefficient de Bravais-Pearson pour déterminer leur influence réelle sur le diamètre final.",
+          "Tests d'hypothèses : Réalisation de tests de comparaison de moyennes (Student) et de variances (Fisher) sur les variables qualitatives (type de matière, affûtage, bridage, opérateur) pour isoler les causes racines de dispersion."
+        ],
+        results: {
+          kpis: ["Facteurs critiques identifiés", "Stabilisation Six Sigma"],
+          details: [
+            "Identification des facteurs critiques : Mise en évidence de l'impact majeur de l'affûtage du foret et de la nature de la matière (Aluminium vs Titane) sur la dispersion du diamètre.",
+            "Élimination des variables non-influentes : Validation statistique de l'absence d'impact significatif des paramètres de coupe (vitesse et rotation) et du pointage sur la qualité du perçage.",
+            "Optimisation du procédé : Recommandation stratégique d'écarter les anciens affûtages et de modifier les méthodes de bridage (privilégier le bridage 4 au détriment du bridage 1) pour gagner en répétabilité.",
+            "Aide à la décision : Fourniture d'un plan d'action concret pour réduire les non-conformités et stabiliser le centrage de la production vers la valeur cible."
+          ]
+        }
+      }
+    ]
   }
 ];
 

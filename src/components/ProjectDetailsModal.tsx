@@ -234,100 +234,225 @@ export default function ProjectDetailsModal({ project, onClose, isDarkMode = fal
                 </div>
               </div>
 
-              {/* Presentation Panel */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Contexte & Enjeux</h4>
-                <p className={`${isDarkMode ? "text-neutral-300" : "text-neutral-700"} text-sm sm:text-base leading-relaxed whitespace-pre-line`}>
-                  {project.presentation}
-                </p>
-              </div>
-
-              {/* Methodology & Steps Checklist */}
-              <div className="space-y-4">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Méthodologie & Actions menées</h4>
-                <div className="space-y-3">
-                  {project.methodology.map((step, idx) => {
-                    const parts = step.split(":");
-                    const title = parts[0];
-                    const desc = parts.slice(1).join(":");
-                    return (
-                      <div key={idx} className={`flex gap-3 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} leading-relaxed`}>
-                        <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
-                        <div>
-                          {desc ? (
-                            <p>
-                              <strong className={`${isDarkMode ? "text-neutral-150" : "text-neutral-900"} font-medium`}>{title}:</strong>
-                              {desc}
-                            </p>
-                          ) : (
-                            <p>{step}</p>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Optional Field / Illustration Photo */}
-              {project.detailImage && (
-                <div className="pt-2">
-                  <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
-                    <img
-                      src={project.detailImage}
-                      alt={`${project.title} — ${project.client}`}
-                      className="w-full h-auto block object-cover"
-                    />
-                  </div>
-                  {project.detailImageCaption && (
-                    <p className={`mt-2 text-xs ${mTextSubtle} text-center italic`}>
-                      {project.detailImageCaption}
+              {project.subProjects && project.subProjects.length > 0 ? (
+                <div className="space-y-6">
+                  {project.subProjectsIntro && (
+                    <p className={`${isDarkMode ? "text-neutral-300" : "text-neutral-700"} text-sm sm:text-base leading-relaxed`}>
+                      {project.subProjectsIntro}
                     </p>
                   )}
-                </div>
-              )}
 
-              {/* Quantified High KPIs and Results */}
-              <div className={`space-y-4 border-t ${mBorderMuted} pt-6`}>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4" />
-                  Résultats & Valeur Ajoutée
-                </h4>
-                
-                {/* Result Badges */}
-                <div className="flex flex-wrap gap-2">
-                  {project.results.kpis.map((kpi, idx) => (
-                    <span
-                      key={idx}
-                      className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-300"
+                  {project.subProjects.map((sub) => (
+                    <section
+                      key={sub.number}
+                      className={`rounded-2xl border ${mBorderMuted} ${isDarkMode ? "bg-neutral-950/60" : "bg-slate-50/70"} p-5 sm:p-6 space-y-6`}
                     >
-                      {kpi}
-                    </span>
+                      {/* Sub-project Header */}
+                      <div className={`space-y-3 border-b ${mBorderMuted} pb-4`}>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                            Projet {sub.number}
+                          </span>
+                          <span className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
+                            isDarkMode
+                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                              : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          }`}>
+                            {sub.tag}
+                          </span>
+                        </div>
+                        <h4 className={`text-lg sm:text-xl font-bold tracking-tight ${mTextHeader}`}>
+                          {sub.title}
+                        </h4>
+                        <div className={`flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm ${mTextSubtle}`}>
+                          <span>
+                            <strong className={isDarkMode ? "text-neutral-200" : "text-neutral-800"}>Durée :</strong> {sub.duration}
+                          </span>
+                          <span>
+                            <strong className={isDarkMode ? "text-neutral-200" : "text-neutral-800"}>Environnement :</strong> {sub.environment}
+                          </span>
+                          <span>
+                            <strong className={isDarkMode ? "text-neutral-200" : "text-neutral-800"}>Lieu :</strong> {sub.location}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Sub-project Context */}
+                      <div className="space-y-2">
+                        <h5 className="text-xs font-semibold uppercase tracking-wider text-emerald-500 font-mono">
+                          Contexte & Enjeux
+                        </h5>
+                        <p className={`${isDarkMode ? "text-neutral-300" : "text-neutral-700"} text-sm sm:text-base leading-relaxed`}>
+                          {sub.context}
+                        </p>
+                      </div>
+
+                      {/* Sub-project Methodology */}
+                      <div className="space-y-3">
+                        <h5 className="text-xs font-semibold uppercase tracking-wider text-emerald-500 font-mono">
+                          Méthodologie & Actions menées
+                        </h5>
+                        <div className="space-y-2.5">
+                          {sub.methodology.map((step, idx) => {
+                            const parts = step.split(":");
+                            const title = parts[0];
+                            const desc = parts.slice(1).join(":");
+                            return (
+                              <div key={idx} className={`flex gap-3 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} leading-relaxed`}>
+                                <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                                <div>
+                                  {desc ? (
+                                    <p>
+                                      <strong className={`${isDarkMode ? "text-neutral-100" : "text-neutral-900"} font-semibold`}>{title}:</strong>
+                                      {desc}
+                                    </p>
+                                  ) : (
+                                    <p>{step}</p>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Sub-project Results */}
+                      <div className={`space-y-3.5 border-t ${mBorderMuted} pt-4`}>
+                        <h5 className="text-xs font-semibold uppercase tracking-wider text-emerald-500 font-mono flex items-center gap-2">
+                          <TrendingUp className="h-4 w-4" />
+                          Résultats & Valeur Ajoutée
+                        </h5>
+                        <div className="flex flex-wrap gap-2">
+                          {sub.results.kpis.map((kpi, idx) => (
+                            <span
+                              key={idx}
+                              className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-300"
+                            >
+                              {kpi}
+                            </span>
+                          ))}
+                        </div>
+                        <ul className={`space-y-2 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} pl-1 list-disc list-inside`}>
+                          {sub.results.details.map((detail, idx) => {
+                            const parts = detail.split(":");
+                            const title = parts[0];
+                            const desc = parts.slice(1).join(":");
+                            return (
+                              <li key={idx} className="leading-relaxed marker:text-emerald-500">
+                                {desc ? (
+                                  <span>
+                                    <strong className={`${isDarkMode ? "text-neutral-100" : "text-neutral-900"} font-semibold`}>{title}:</strong>
+                                    {desc}
+                                  </span>
+                                ) : (
+                                  <span>{detail}</span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    </section>
                   ))}
                 </div>
+              ) : (
+                <>
+                  {/* Presentation Panel */}
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Contexte & Enjeux</h4>
+                    <p className={`${isDarkMode ? "text-neutral-300" : "text-neutral-700"} text-sm sm:text-base leading-relaxed whitespace-pre-line`}>
+                      {project.presentation}
+                    </p>
+                  </div>
 
-                {/* Performance Bullet Lists */}
-                <ul className={`space-y-2.5 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} pl-1 list-disc list-inside`}>
-                  {project.results.details.map((detail, idx) => (
-                    <Fragment key={idx}>
-                      <li className="leading-relaxed marker:text-emerald-500">
-                        {renderResultDetail(detail, isDarkMode)}
-                      </li>
-                      {project.resultDetailImage && project.resultDetailImage.afterIndex === idx && (
-                        <li className="list-none my-4">
-                          <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
-                            <img
-                              src={project.resultDetailImage.src}
-                              alt={project.resultDetailImage.alt || `${project.title} — ${project.client}`}
-                              className="w-full h-auto block object-cover"
-                            />
+                  {/* Methodology & Steps Checklist */}
+                  <div className="space-y-4">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Méthodologie & Actions menées</h4>
+                    <div className="space-y-3">
+                      {project.methodology.map((step, idx) => {
+                        const parts = step.split(":");
+                        const title = parts[0];
+                        const desc = parts.slice(1).join(":");
+                        return (
+                          <div key={idx} className={`flex gap-3 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} leading-relaxed`}>
+                            <CheckCircle className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                            <div>
+                              {desc ? (
+                                <p>
+                                  <strong className={`${isDarkMode ? "text-neutral-150" : "text-neutral-900"} font-medium`}>{title}:</strong>
+                                  {desc}
+                                </p>
+                              ) : (
+                                <p>{step}</p>
+                              )}
+                            </div>
                           </div>
-                        </li>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Optional Field / Illustration Photo */}
+                  {project.detailImage && (
+                    <div className="pt-2">
+                      <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
+                        <img
+                          src={project.detailImage}
+                          alt={`${project.title} — ${project.client}`}
+                          className="w-full h-auto block object-cover"
+                        />
+                      </div>
+                      {project.detailImageCaption && (
+                        <p className={`mt-2 text-xs ${mTextSubtle} text-center italic`}>
+                          {project.detailImageCaption}
+                        </p>
                       )}
-                    </Fragment>
-                  ))}
-                </ul>
-              </div>
+                    </div>
+                  )}
+
+                  {/* Quantified High KPIs and Results */}
+                  <div className={`space-y-4 border-t ${mBorderMuted} pt-6`}>
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4" />
+                      Résultats & Valeur Ajoutée
+                    </h4>
+                    
+                    {/* Result Badges */}
+                    <div className="flex flex-wrap gap-2">
+                      {project.results.kpis.map((kpi, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-300"
+                        >
+                          {kpi}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Performance Bullet Lists */}
+                    <ul className={`space-y-2.5 text-sm ${isDarkMode ? "text-neutral-300" : "text-neutral-700"} pl-1 list-disc list-inside`}>
+                      {project.results.details.map((detail, idx) => (
+                        <Fragment key={idx}>
+                          <li className="leading-relaxed marker:text-emerald-500">
+                            {renderResultDetail(detail, isDarkMode)}
+                          </li>
+                          {project.resultDetailImage && project.resultDetailImage.afterIndex === idx && (
+                            <li className="list-none my-4">
+                              <div className={`overflow-hidden rounded-xl border ${mBorderMuted} shadow-sm`}>
+                                <img
+                                  src={project.resultDetailImage.src}
+                                  alt={project.resultDetailImage.alt || `${project.title} — ${project.client}`}
+                                  className="w-full h-auto block object-cover"
+                                />
+                              </div>
+                            </li>
+                          )}
+                        </Fragment>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Un seul bandeau couleur gris foncé épuré */}
