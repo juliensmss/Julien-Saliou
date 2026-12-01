@@ -9,7 +9,6 @@ interface CookieBannerProps {
 
 export default function CookieBanner({ onNavigateToContact }: CookieBannerProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [hasAnswered, setHasAnswered] = useState(true);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
 
   useEffect(() => {
@@ -18,7 +17,6 @@ export default function CookieBanner({ onNavigateToContact }: CookieBannerProps)
       // Affichage après un léger délai pour ne pas gêner le premier affichage
       const timer = setTimeout(() => {
         setIsVisible(true);
-        setHasAnswered(false);
       }, 700);
       return () => clearTimeout(timer);
     }
@@ -27,13 +25,11 @@ export default function CookieBanner({ onNavigateToContact }: CookieBannerProps)
   const handleAccept = () => {
     updateGAConsent(true);
     setIsVisible(false);
-    setHasAnswered(true);
   };
 
   const handleDecline = () => {
     updateGAConsent(false);
     setIsVisible(false);
-    setHasAnswered(true);
   };
 
   const handleOpenPreferences = () => {
@@ -102,29 +98,30 @@ export default function CookieBanner({ onNavigateToContact }: CookieBannerProps)
         </div>
       )}
 
-      {/* Petits déclencheurs discrets en pied de page pour cookies & mentions légales */}
-      {hasAnswered && !isVisible && (
-        <div className="fixed bottom-3 left-3 z-40 flex items-center gap-1.5">
+      {/* Pied de page discret (statique, non flottant) pour cookies & mentions légales */}
+      <footer className="w-full border-t border-slate-200/80 bg-slate-50 py-5 px-4">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
           <button
             type="button"
             onClick={handleOpenPreferences}
-            className="text-[11px] font-mono text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer opacity-75 hover:opacity-100"
+            className="inline-flex items-center gap-1.5 hover:text-slate-900 transition cursor-pointer"
             title="Modifier mes préférences de cookies"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Cookies</span>
+            <span>Gestion des cookies</span>
           </button>
+          <span className="text-slate-300 select-none" aria-hidden="true">•</span>
           <button
             type="button"
             onClick={() => setIsLegalOpen(true)}
-            className="text-[11px] font-mono text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/80 shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer opacity-75 hover:opacity-100"
+            className="inline-flex items-center gap-1.5 hover:text-slate-900 transition cursor-pointer"
             title="Consulter les mentions légales et la politique de confidentialité"
           >
-            <Scale className="w-3.5 h-3.5 text-slate-500" />
-            <span>Mentions légales</span>
+            <Scale className="w-3.5 h-3.5 text-slate-400" />
+            <span>Mentions légales & Confidentialité</span>
           </button>
         </div>
-      )}
+      </footer>
 
       <LegalModal
         isOpen={isLegalOpen}
