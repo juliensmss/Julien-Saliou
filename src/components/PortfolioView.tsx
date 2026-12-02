@@ -172,10 +172,10 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
               J'ai bâti ma carrière sur une compréhension concrète des réalités industrielles, au plus près des équipements et des équipes de terrain.
             </p>
             <p>
-              Le fil rouge de mon parcours entre l'ingénierie industrielle lourde, le conseil stratégique et la création numérique ? La réponse est simple : <strong className={`font-semibold ${themeTitle}`}>la maîtrise des systèmes complexes, de la donnée et des flux pour faciliter la prise de décision</strong>.
+              Fort de plus de 15 années d'expérience, j'ai forgé une <strong className={`font-semibold ${themeTitle}`}>triple compétence</strong> : la maîtrise des enjeux métiers opérationnels, la vision stratégique du conseil, et la capacité à concevoir et développer des solutions web sur mesure. Passionné par les systèmes complexes, je cultive également une forte curiosité pour les sciences humaines et l'innovation digitale, cherchant toujours à lier la rigueur de l'ingénieur à la compréhension du facteur humain.
             </p>
             <p>
-              Fort de plus de 15 années d'expérience, j'ai forgé une <strong className={`font-semibold ${themeTitle}`}>triple compétence</strong> : la maîtrise des enjeux métiers opérationnels, la vision stratégique du conseil, et la capacité à concevoir et développer des solutions web sur mesure. Passionné par les systèmes complexes, je cultive également une forte curiosité pour les sciences humaines et l'innovation digitale, cherchant toujours à lier la rigueur de l'ingénieur à la compréhension du facteur humain.
+              Le fil rouge de mon parcours entre l'ingénierie industrielle lourde, le conseil stratégique et la création numérique ? La réponse est simple : <strong className={`font-semibold ${themeTitle}`}>la maîtrise des systèmes complexes, de la donnée et des flux pour faciliter la prise de décision</strong>.
             </p>
             <p>
               Porté par cette approche globale, mon ambition est d’accompagner la performance et la transformation des organisations en bâtissant des architectures d’excellence opérationnelle et des outils d'aide à la décision intuitifs, capables d'aligner efficience industrielle, sobriété des ressources et agilité face aux mutations environnementales.

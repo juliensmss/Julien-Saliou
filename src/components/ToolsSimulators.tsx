@@ -589,7 +589,7 @@ export default function ToolsSimulators() {
                         Junivers (Introspection IA)
                       </h4>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Cahier des charges complet et démonstrateur interactif d'un « miroir interprétatif » croisant 9 modèles psychologiques (MBTI, Ennéagramme, Big Five...) via l'IAGen.
+                        Développement personnel augmenté par <strong>l'intelligence artificielle</strong> : en fusionnant les résultats de tests de personnalité reconnus, Junivers cartographie votre personnalité pour prendre des directions alignées avec votre nature profonde.
                       </p>
                     </div>
 
