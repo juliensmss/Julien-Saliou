@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   ChevronRight,
+  ArrowLeft,
   ArrowRight,
   TrendingUp,
   AlertTriangle,
@@ -50,7 +51,7 @@ import SmeIso50001Module from "./tools/SmeIso50001Module";
 export default function ToolsSimulators() {
   const [universe, setUniverse] = useState<"b2c" | "b2b" | null>(null);
   const [b2cView, setB2cView] = useState<"autonomy" | "junivers" | null>(null);
-  const [autonomyTool, setAutonomyTool] = useState<"scan-focus-act" | "water" | "solar">("scan-focus-act");
+  const [autonomyTool, setAutonomyTool] = useState<"scan-focus-act" | "water" | "solar" | null>(null);
 
   // -------------------------------------------------------------
   // TOOL 1: SCAN - FOCUS - ACT METHODOLOGICAL WIZARD
@@ -345,13 +346,13 @@ export default function ToolsSimulators() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 py-8 px-4 sm:px-6 lg:px-8">
       {/* 1. Simple Header */}
-      <div className="max-w-6xl mx-auto mb-8 text-center sm:text-left">
+      <div className="max-w-6xl mx-auto mb-8">
         <div className="border-b border-slate-200 pb-6">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight text-left">
             Solutions
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl leading-relaxed">
-            De par mon expérience, mes expertises et mes domaines de prédilection, il me paraissait intéressant de proposer des outils, méthodes et solutions pour vous fournir un aperçu concret de mon savoir-faire.
+          <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-2xl mx-auto text-center leading-relaxed">
+            Bienvenue dans mes solutions : des outils interactifs, simulateurs et applications web conçus pour transformer la complexité en décisions claires, pour les professionnels comme pour les particuliers.
           </p>
         </div>
       </div>
@@ -409,6 +410,7 @@ export default function ToolsSimulators() {
                 onClick={() => {
                   setUniverse("b2c");
                   setB2cView(null);
+                  setAutonomyTool(null);
                 }}
                 className="p-6 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/30 transition-all group flex flex-col justify-between shadow-sm hover:shadow-md cursor-pointer"
               >
@@ -470,6 +472,7 @@ export default function ToolsSimulators() {
               onClick={() => {
                 setUniverse(null);
                 setB2cView(null);
+                setAutonomyTool(null);
               }}
               className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
             >
@@ -484,49 +487,55 @@ export default function ToolsSimulators() {
         {/* ========================================================= */}
         {universe === "b2c" && (
           <div className="space-y-6">
-            {/* B2C Sub-Tabs Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-              <div className="flex items-center gap-2">
-                {/* 1. Simulateurs d'Autonomie (Eau & Solaire Photovoltaïque) à GAUCHE */}
-                <button
-                  type="button"
-                  onClick={() => setB2cView("autonomy")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold font-mono uppercase transition cursor-pointer ${
-                    b2cView === "autonomy"
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-emerald-300"
-                  }`}
-                >
-                  <Workflow className="w-4 h-4" />
-                  <span>Simulateurs d'Autonomie (Eau & Solaire)</span>
-                </button>
+            {/* B2C Sub-Tabs Switcher (affiché uniquement lorsqu'un outil est ouvert) */}
+            {b2cView !== null && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* 1. Simulateurs d'Autonomie (Eau & Solaire Photovoltaïque) à GAUCHE */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setB2cView("autonomy");
+                      setAutonomyTool(null);
+                    }}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold font-mono uppercase transition cursor-pointer ${
+                      b2cView === "autonomy"
+                        ? "bg-emerald-600 text-white shadow-sm"
+                        : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-emerald-300"
+                    }`}
+                  >
+                    <Workflow className="w-4 h-4" />
+                    <span>Simulateurs d'Autonomie (Eau & Solaire)</span>
+                  </button>
 
-                {/* 2. Junivers (Introspection IA) à DROITE */}
-                <button
-                  type="button"
-                  onClick={() => setB2cView("junivers")}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold font-mono uppercase transition cursor-pointer ${
-                    b2cView === "junivers"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-indigo-300"
-                  }`}
-                >
-                  <Brain className="w-4 h-4" />
-                  <span>Junivers (Introspection IA)</span>
-                </button>
-              </div>
+                  {/* 2. Junivers (Introspection IA) à DROITE */}
+                  <button
+                    type="button"
+                    onClick={() => setB2cView("junivers")}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold font-mono uppercase transition cursor-pointer ${
+                      b2cView === "junivers"
+                        ? "bg-indigo-600 text-white shadow-sm"
+                        : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-indigo-300"
+                    }`}
+                  >
+                    <Brain className="w-4 h-4" />
+                    <span>Junivers (Introspection IA)</span>
+                  </button>
+                </div>
 
-              {b2cView !== null && (
                 <button
                   type="button"
-                  onClick={() => setB2cView(null)}
+                  onClick={() => {
+                    setB2cView(null);
+                    setAutonomyTool(null);
+                  }}
                   className="text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Fermer la vue</span>
                   <span className="text-slate-400">✕</span>
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Vue initiale : aucun outil sélectionné -> cartes de sélection */}
             {b2cView === null && (
@@ -543,7 +552,10 @@ export default function ToolsSimulators() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                   {/* Carte 1 : Simulateurs d'Autonomie à GAUCHE */}
                   <div
-                    onClick={() => setB2cView("autonomy")}
+                    onClick={() => {
+                      setB2cView("autonomy");
+                      setAutonomyTool(null);
+                    }}
                     className="p-6 rounded-2xl bg-white border-2 border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
                   >
                     <div className="space-y-3">
@@ -608,62 +620,159 @@ export default function ToolsSimulators() {
             {/* B2C VIEW 2: AUTONOMY SIMULATORS (SCAN-FOCUS-ACT EMBEDDED) */}
             {b2cView === "autonomy" && (
               <div className="space-y-6">
-                {/* Autonomy Sub-Menu Switcher */}
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase text-emerald-600">
-                      Démarche Séquentielle Interactive
-                    </span>
-                    <h3 className="text-base font-bold text-slate-900 mt-0.5">
-                      Simulateurs d'Autonomie : Eau & Solaire Photovoltaïque
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Démarche séquentielle <strong>SCAN – FOCUS – ACT</strong> intégrée : explorez l'audit terrain (SCAN), le cadrage (FOCUS) et le plan d'action (ACT), ou basculez sur les calculateurs experts.
-                    </p>
+                {/* Étape de choix parmi les 3 modules (fermée une fois un module ouvert) */}
+                {autonomyTool === null ? (
+                  <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+                    <div className="text-center max-w-2xl mx-auto space-y-2">
+                      <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600">
+                        Simulateurs d'Autonomie : Eau & Solaire Photovoltaïque
+                      </span>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                        Choisissez votre point d'entrée
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Sélectionnez l'un des 3 modules ci-dessous : démarrez par la méthode guidée <strong>SCAN – FOCUS – ACT</strong> ou accédez directement à un calculateur expert. Vous pourrez revenir en arrière à tout moment.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {/* Choix 1: SCAN - FOCUS - ACT */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setWizardStep(1);
+                          setAutonomyTool("scan-focus-act");
+                        }}
+                        className="text-left p-5 rounded-2xl bg-slate-50/70 hover:bg-emerald-50/40 border-2 border-slate-200 hover:border-emerald-500 transition-all cursor-pointer group flex flex-col justify-between shadow-2xs hover:shadow-md"
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="p-2.5 rounded-xl bg-emerald-100 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition">
+                              <Workflow className="w-5 h-5" />
+                            </div>
+                            <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              Méthode 3 étapes
+                            </span>
+                          </div>
+                          <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                            SCAN – FOCUS – ACT
+                          </h4>
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            Démarche d'ingénierie pas à pas : audit des flux physiques du terrain (SCAN), arbitrages et priorités (FOCUS), puis feuille de route chiffrée (ACT).
+                          </p>
+                        </div>
+                        <div className="mt-5 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-emerald-700">
+                          <span>Démarrer la méthode</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </button>
+
+                      {/* Choix 2: Autonomie Eau */}
+                      <button
+                        type="button"
+                        onClick={() => setAutonomyTool("water")}
+                        className="text-left p-5 rounded-2xl bg-slate-50/70 hover:bg-sky-50/40 border-2 border-slate-200 hover:border-sky-500 transition-all cursor-pointer group flex flex-col justify-between shadow-2xs hover:shadow-md"
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="p-2.5 rounded-xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white transition">
+                              <Droplets className="w-5 h-5" />
+                            </div>
+                            <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                              Calculateur Eau
+                            </span>
+                          </div>
+                          <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-sky-800 transition">
+                            Autonomie Eau
+                          </h4>
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            Simulation hydrologique mois par mois : dimensionnement de cuve, récupération d'eau de pluie et impact d'un double réseau potable / sanitaire.
+                          </p>
+                        </div>
+                        <div className="mt-5 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-sky-700">
+                          <span>Ouvrir le simulateur</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </button>
+
+                      {/* Choix 3: Solaire & Revente */}
+                      <button
+                        type="button"
+                        onClick={() => setAutonomyTool("solar")}
+                        className="text-left p-5 rounded-2xl bg-slate-50/70 hover:bg-amber-50/40 border-2 border-slate-200 hover:border-amber-500 transition-all cursor-pointer group flex flex-col justify-between shadow-2xs hover:shadow-md"
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="p-2.5 rounded-xl bg-amber-100 text-amber-700 group-hover:bg-amber-500 group-hover:text-white transition">
+                              <Sun className="w-5 h-5" />
+                            </div>
+                            <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                              Calculateur Solaire
+                            </span>
+                          </div>
+                          <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-800 transition">
+                            Solaire & Revente
+                          </h4>
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            Dimensionnement photovoltaïque par département, autoconsommation avec batterie et projection financière sur 20 ans (vente surplus ou vente totale).
+                          </p>
+                        </div>
+                        <div className="mt-5 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-amber-700">
+                          <span>Ouvrir le simulateur</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </button>
+                    </div>
                   </div>
-
-                  <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 shrink-0 self-start sm:self-auto">
+                ) : (
+                  /* Barre de retour compacte une fois un module ouvert */
+                  <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
                     <button
-                      onClick={() => setAutonomyTool("scan-focus-act")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                        autonomyTool === "scan-focus-act"
-                          ? "bg-white text-emerald-800 shadow-sm font-semibold"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
+                      type="button"
+                      onClick={() => setAutonomyTool(null)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 text-xs font-semibold transition cursor-pointer"
                     >
-                      <Workflow className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>SCAN – FOCUS – ACT</span>
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Retour au choix des 3 modules</span>
                     </button>
 
-                    <button
-                      onClick={() => setAutonomyTool("water")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                        autonomyTool === "water"
-                          ? "bg-white text-sky-800 shadow-sm font-semibold"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                    >
-                      <Droplets className="w-3.5 h-3.5 text-sky-600" />
-                      <span>Autonomie Eau</span>
-                    </button>
-
-                    <button
-                      onClick={() => setAutonomyTool("solar")}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                        autonomyTool === "solar"
-                          ? "bg-white text-amber-800 shadow-sm font-semibold"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                    >
-                      <Sun className="w-3.5 h-3.5 text-amber-500" />
-                      <span>Solaire & Revente</span>
-                    </button>
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider">
+                      {autonomyTool === "scan-focus-act" && (
+                        <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                          <Workflow className="w-3.5 h-3.5" />
+                          <span>SCAN – FOCUS – ACT</span>
+                        </span>
+                      )}
+                      {autonomyTool === "water" && (
+                        <span className="inline-flex items-center gap-1.5 text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg">
+                          <Droplets className="w-3.5 h-3.5" />
+                          <span>Autonomie Eau</span>
+                        </span>
+                      )}
+                      {autonomyTool === "solar" && (
+                        <span className="inline-flex items-center gap-1.5 text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                          <Sun className="w-3.5 h-3.5" />
+                          <span>Solaire & Revente</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Sub-Tool 1: SCAN - FOCUS - ACT */}
                 {autonomyTool === "scan-focus-act" && (
                   <div className="space-y-6">
+            {/* Introduction méthodologique globale SCAN - FOCUS - ACT */}
+            <div className="bg-slate-900 text-slate-100 rounded-2xl p-5 sm:p-6 shadow-sm space-y-2.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-400">
+                <Workflow className="w-4 h-4" />
+                <span>Pourquoi suivre la méthode SCAN – FOCUS – ACT ?</span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Inspirée de l'ingénierie industrielle et des démarches d'amélioration continue, cette séquence évite l'erreur classique qui consiste à investir dans des équipements avant d'avoir caractérisé ses flux réels. Elle s'articule en trois temps : <strong className="text-emerald-300">observer et mesurer le terrain (SCAN)</strong>, <strong className="text-sky-300">hiérarchiser les priorités et les vulnérabilités (FOCUS)</strong>, puis <strong className="text-purple-300">traduire ces choix en un dimensionnement concret et progressif (ACT)</strong>.
+              </p>
+            </div>
+
             {/* Step Navigation Bar */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 bg-white border border-slate-200 rounded-2xl p-2 sm:p-3 shadow-sm">
               <button
@@ -727,16 +836,33 @@ export default function ToolsSimulators() {
             {/* STEP 1: SCAN */}
             {wizardStep === 1 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
-                <div className="border-b border-slate-100 pb-4">
-                  <span className="text-xs font-mono font-semibold text-emerald-600 uppercase">
-                    Méthodologie Ingénierie • Étape 1/3
-                  </span>
-                  <h2 className="text-xl font-bold text-slate-900 mt-1">
-                    SCAN : Audit du Terrain & Recensement des Flux Physiques
-                  </h2>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Évaluez les ressources physiques réelles et les contraintes de votre site <em>AVANT</em> de définir des objectifs. La réalité du terrain dicte la faisabilité technique.
-                  </p>
+                <div className="border-b border-slate-100 pb-4 space-y-3">
+                  <div>
+                    <span className="text-xs font-mono font-semibold text-emerald-600 uppercase">
+                      Méthodologie Ingénierie • Étape 1/3
+                    </span>
+                    <h2 className="text-xl font-bold text-slate-900 mt-1">
+                      SCAN : Audit du Terrain & Recensement des Flux Physiques
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      Évaluez les ressources physiques réelles et les contraintes de votre site <em>avant</em> de fixer vos objectifs. En ingénierie de la résilience, ce sont les caractéristiques climatiques et géographiques du lieu qui dictent ce qui est techniquement viable et rentable.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                    <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-emerald-900 mb-1">Objectif de l'étape</p>
+                      <p>Établir un diagnostic objectif de votre gisement naturel (pluie, soleil, gravité) sans a priori technologique.</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-slate-900 mb-1">Paramètres clés analysés</p>
+                      <p>Pluviométrie locale, surface et matériau de toiture, irradiance solaire, dénivelé exploitable et taille du foyer.</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-slate-900 mb-1">Ce que vous obtenez</p>
+                      <p>Une base physique fiable pour éviter les cuves sous-dimensionnées ou les installations solaires surévaluées.</p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* French Departments Dropdown - Calibrates Pluviometry & Solar */}
@@ -933,16 +1059,33 @@ export default function ToolsSimulators() {
             {/* STEP 2: FOCUS */}
             {wizardStep === 2 && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
-                <div className="border-b border-slate-100 pb-4">
-                  <span className="text-xs font-mono font-semibold text-sky-600 uppercase">
-                    Méthodologie Ingénierie • Étape 2/3
-                  </span>
-                  <h2 className="text-xl font-bold text-slate-900 mt-1">
-                    FOCUS : Cadrage Stratégique, Arbitrages & Goulots d'Étranglement
-                  </h2>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Définissez vos cibles réalistes d'autonomie basées sur l'audit SCAN. Arbitrez entre la rusticité Low-Tech et le confort High-Tech.
-                  </p>
+                <div className="border-b border-slate-100 pb-4 space-y-3">
+                  <div>
+                    <span className="text-xs font-mono font-semibold text-sky-600 uppercase">
+                      Méthodologie Ingénierie • Étape 2/3
+                    </span>
+                    <h2 className="text-xl font-bold text-slate-900 mt-1">
+                      FOCUS : Cadrage Stratégique, Arbitrages & Goulots d'Étranglement
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      Chercher 100 % d'autonomie sur tous les postes multiplie les coûts et la complexité. L'étape FOCUS applique le principe de Pareto : concentrer l'effort sur les besoins vitaux, arbitrer entre simplicité réparable (Low-Tech) et confort automatisé (High-Tech), et neutraliser les points de défaillance uniques (<strong>SPOF</strong>).
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                    <div className="p-3 rounded-xl bg-sky-50/60 border border-sky-200/80 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-sky-900 mb-1">Objectif de l'étape</p>
+                      <p>Définir des cibles d'autonomie réalistes par usage (eau potable, sanitaire, électricité) en cohérence avec votre audit SCAN.</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-slate-900 mb-1">Arbitrages à poser</p>
+                      <p>Choisir votre curseur Low-Tech / High-Tech et identifier vos contraintes majeures (sécheresse, gel, pompage, budget).</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                      <p className="font-bold text-slate-900 mb-1">Ce que vous obtenez</p>
+                      <p>Un cahier des charges clair et hiérarchisé qui sécurise vos futurs choix matériels et limite la fragilité technique.</p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1146,23 +1289,45 @@ export default function ToolsSimulators() {
 
                 {/* Synthesis Blueprint */}
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
-                    <div>
-                      <span className="text-xs font-mono font-semibold text-purple-600 uppercase">
-                        Plan d'Action Opérationnel
-                      </span>
-                      <h2 className="text-xl font-bold text-slate-900 mt-0.5">
-                        ACT : Architecture Technique & Déploiement Séquencé
-                      </h2>
+                  <div className="border-b border-slate-100 pb-4 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <div>
+                        <span className="text-xs font-mono font-semibold text-purple-600 uppercase">
+                          Méthodologie Ingénierie • Étape 3/3 — Plan d'Action Opérationnel
+                        </span>
+                        <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                          ACT : Architecture Technique & Déploiement Séquencé
+                        </h2>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => window.print()}
+                          className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                        >
+                          <Printer className="w-3.5 h-3.5 text-slate-500" />
+                          <span>Imprimer</span>
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => window.print()}
-                        className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
-                      >
-                        <Printer className="w-3.5 h-3.5 text-slate-500" />
-                        <span>Imprimer</span>
-                      </button>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      L'étape ACT convertit votre diagnostic terrain (SCAN) et vos arbitrages (FOCUS) en une architecture cohérente et une trajectoire d'investissement progressive. L'idée n'est pas de tout installer le premier jour, mais de déployer par paliers maîtrisés en validant chaque brique sur le terrain.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                      <div className="p-3 rounded-xl bg-purple-50/60 border border-purple-200/80 text-xs text-slate-700 leading-relaxed">
+                        <p className="font-bold text-purple-900 mb-1">Objectif de l'étape</p>
+                        <p>Obtenir un pré-dimensionnement chiffré (cuve, solaire, batteries, pompage) directement exploitable.</p>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        <p className="font-bold text-slate-900 mb-1">Logique de déploiement</p>
+                        <p>Trois phases progressives pour limiter le risque financier, monter en compétence et sécuriser les infrastructures.</p>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        <p className="font-bold text-slate-900 mb-1">Pour aller plus loin</p>
+                        <p>Affinez ensuite chaque poste mois par mois dans les calculateurs dédiés <strong>Autonomie Eau</strong> et <strong>Solaire & Revente</strong>.</p>
+                      </div>
                     </div>
                   </div>
 
