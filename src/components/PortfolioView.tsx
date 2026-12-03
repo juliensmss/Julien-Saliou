@@ -203,10 +203,6 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             <p className="text-xs sm:text-sm text-neutral-900 leading-relaxed font-normal">
               Une expérience opérationnelle de premier plan acquise dans des environnements industriels (Nucléaire, Pétrochimie, Agroalimentaire) où la rigueur technique, la sûreté absolue et l'excellence opérationnelle sont indispensables.
             </p>
-            <p className="text-[11px] font-mono text-emerald-500/90 flex items-center gap-1">
-              <span>👉</span>
-              <span>Cliquez sur un site ci-dessous pour ouvrir directement son dossier projet technique.</span>
-            </p>
 
             <ul className={`space-y-4 text-xs sm:text-sm ${themeText} list-none pl-1`}>
               <li className="space-y-1">
@@ -280,15 +276,10 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             </div>
 
             <p className="text-xs sm:text-sm text-neutral-900 leading-relaxed font-normal">
-              Depuis 2021, j'ai effectué des missions en tant que consultant sur la performance industrielle, la performance énergétique et la transformation digitale.
+              Depuis 2021, j'effectue des missions en tant que consultant sur la performance industrielle, la performance énergétique et la transformation digitale.
             </p>
 
             <div className="space-y-3 mt-4" id="project-details-intro">
-              <p className="text-[11px] font-mono text-emerald-500/90 flex items-center gap-1">
-                <span>👉</span>
-                <span>Cliquez sur une mission de conseil pour ouvrir les spécifications :</span>
-              </p>
-              
               <ul className={`space-y-3 text-xs sm:text-sm ${themeText} list-none pl-1`}>
                 <li className="space-y-1">
                   <span 
@@ -299,7 +290,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Danone OEE"
                   >
-                    🔹 Danone (MES/OEE) | 2024 (6 mois) ↗
+                    • Danone (MES/OEE) | 2024 (6 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Numérisation de reporting et contextualisation de données OSIsoft PI sur 13 lignes de production.
@@ -314,7 +305,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet TotalEnergies ISO 50001"
                   >
-                    🔹 TotalEnergies (ISO 50001) | 2022 - 2023 (2 ans) ↗
+                    • TotalEnergies (ISO 50001) | 2022 - 2023 (2 ans) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Déploiement international de l'offre d'accompagnement certifiable ISO 50001 (6 filiales).
@@ -329,7 +320,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Lean & Lean Six Sigma"
                   >
-                    🔹 Projets Lean & Lean Six Sigma | 2024 ↗
+                    • Projets Lean & Lean Six Sigma | 2024 ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Optimisation Lean du flux logistique (Brasserie B&B) et réduction statistique de la variabilité de perçage (Six Sigma).
@@ -344,7 +335,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Bayer & Syensqo"
                   >
-                    🔹 Bayer & Syensqo (Dialogue Social) | 2024 - 2025 (5 mois) ↗
+                    • Bayer & Syensqo (Dialogue Social) | 2024 - 2025 (5 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Audit d'expertise en maturité opérationnelle et accompagnement du dialogue social.
@@ -359,7 +350,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Cadrage Thales"
                   >
-                    🔹 Thales (Schéma Directeur MES) | 2023 (6 mois) ↗
+                    • Thales (Schéma Directeur MES) | 2023 (6 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
                     Étude Fit-to-Standard pour le déploiement d’un MES européen de pointe Aéro & Défense.
@@ -391,7 +382,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                 </span>
               </div>
               <p className={`text-xs sm:text-sm ${themeText} leading-relaxed font-normal`}>
-                Développement de solutions web applicatives, outils d'aide à la décision.
+                En parallèle de mes activités citées plus haut, je développe des solutions web applicatives / IA et des outils d'aide à la décision.
               </p>
             </div>
 
