@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "strategy-bayer",
-    title: "Stratégie Industrielle & Dialogue Social",
+    title: "Stratégie Industrielle",
     client: "Bayer & Syensqo",
     duration: "1 an",
     location: "Bayer & Syensqo (France)",
@@ -167,9 +167,9 @@ export const PROJECTS: Project[] = [
       "Diagnostic des parties prenantes : Évaluation de la maturité et des besoins via des entretiens structurés avec l'ensemble de la chaîne de décision (techniciens, managers et directions) pour sécuriser l'adhésion au changement."
     ],
     results: {
-      kpis: ["Éclairage Décisionnel", "Dialogue Social", "Préconisations Concrètes"],
+      kpis: ["Éclairage Décisionnel", "Maturité Opérationnelle", "Préconisations Concrètes"],
       details: [
-        "Éclairage Décisionnel : Rédaction de rapports d'expertise permettant de nourrir le dialogue social par des données factuelles et des préconisations concrètes."
+        "Éclairage Décisionnel : Rédaction de rapports d'expertise permettant d'éclairer les parties prenantes par des données factuelles et des préconisations concrètes."
       ]
     }
   },

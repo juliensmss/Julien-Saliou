@@ -160,7 +160,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
         {/* 5. Bonjour et bienvenue ! Block */}
         <div className="mt-8 space-y-4" id="notion-introduction">
-          <h2 className={`text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
+          <h2 className={`sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2.5 -mx-6 px-6 sm:-mx-2 sm:px-2 border-b border-[#e9e9e6]/70 text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
             Bonjour et bienvenue !
           </h2>
 
@@ -188,7 +188,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
           
           {/* Left Column: Terrain (2009-2021) */}
           <div className="space-y-3" id="career-col-left">
-            <div>
+            <div className="sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2 -mx-6 px-6 sm:-mx-2 sm:px-2 md:-mx-1 md:px-1 border-b border-[#e9e9e6]/70">
               <h3 className={`text-base sm:text-lg font-bold ${themeTitle} tracking-tight flex items-center gap-2 p-1 ${themeHover} rounded transition duration-200`}>
                 <span className="shrink-0">🔧</span>
                 <span>2009 — 2021 (~ 12 ans) : Expertise Terrain & Pilotage Multisite</span>
@@ -263,7 +263,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
           {/* Right Column: Conseil (2021-2026) */}
           <div className="space-y-3" id="career-col-right">
-            <div>
+            <div className="sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2 -mx-6 px-6 sm:-mx-2 sm:px-2 md:-mx-1 md:px-1 border-b border-[#e9e9e6]/70">
               <h3 className={`text-base sm:text-lg font-bold ${themeTitle} tracking-tight flex items-center gap-2 p-1 ${themeHover} rounded transition duration-200`}>
                 <span className="shrink-0 text-amber-500">💡</span>
                 <span className="text-black font-extrabold">2021 — 2026 (~ 5 ans) : Conseil Senior</span>
@@ -335,10 +335,10 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                     className={`font-semibold ${themeTitle} hover:text-emerald-500 hover:underline cursor-pointer inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-150`}
                     title="Ouvrir le projet Bayer & Syensqo"
                   >
-                    • Bayer & Syensqo (Dialogue Social) | 2024 - 2025 (5 mois) ↗
+                    • Bayer & Syensqo (Stratégie Industrielle) | 2024 - 2025 (5 mois) ↗
                   </span>
                   <span className={`${themeTextMuted} text-xs sm:text-[13px] block pl-3`}>
-                    Audit d'expertise en maturité opérationnelle et accompagnement du dialogue social.
+                    Audit d'expertise en maturité opérationnelle et transformation organisationnelle.
                   </span>
                 </li>
                 <li className="space-y-1">
@@ -401,7 +401,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
         {/* 7. Gallery Database View Section */}
         <div className={`mt-14 space-y-4 border-t ${themeBorder} pt-10`} id="projects-gallery-section">
-          <h2 className={`text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
+          <h2 className={`sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2.5 -mx-6 px-6 sm:-mx-2 sm:px-2 border-b border-[#e9e9e6]/70 text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
             Mes projets Industrie & Conseil
           </h2>
 
@@ -520,7 +520,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
         {/* 8. Toggle List block: Compétences & Expertises */}
         <div className={`mt-14 space-y-4 border-t ${themeBorder} pt-10`} id="competences-toggle-section">
-          <h2 className={`text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
+          <h2 className={`sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2.5 -mx-6 px-6 sm:-mx-2 sm:px-2 border-b border-[#e9e9e6]/70 text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
             💎 Compétences & Expertises
           </h2>
 
@@ -732,7 +732,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
         {/* 9. Stack Technologique & Outils */}
         <div className={`mt-14 space-y-4 border-t ${themeBorder} pt-10`} id="tech-stack-list-section">
-          <h2 className={`text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
+          <h2 className={`sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2.5 -mx-6 px-6 sm:-mx-2 sm:px-2 border-b border-[#e9e9e6]/70 text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
             💻 Stack Technologique & Outils
           </h2>
 
@@ -754,7 +754,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
 
         {/* 10. Formations & Certifications - Timeline */}
         <div className={`mt-14 space-y-6 border-t ${themeBorder} pt-10`} id="education-certifications-section">
-          <h2 className={`text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
+          <h2 className={`sticky top-[65px] z-30 bg-white/95 backdrop-blur-sm py-2.5 -mx-6 px-6 sm:-mx-2 sm:px-2 border-b border-[#e9e9e6]/70 text-xl sm:text-[22px] font-bold ${themeTitle} tracking-tight flex items-center gap-2`}>
             🎗️ Formations & Certifications
           </h2>
 
