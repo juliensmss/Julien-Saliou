@@ -23,7 +23,10 @@ import {
   ArrowUpDown,
   Laptop,
   Info,
-  ArrowRight
+  ArrowRight,
+  Compass,
+  Target,
+  Network
 } from "lucide-react";
 import { PROJECTS } from "../data";
 import ProjectDetailsModal from "./ProjectDetailsModal";
@@ -530,11 +533,15 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             {/* Column 1: Soft Skills */}
             <div className="space-y-3" id="comp-col-1">
               <button
+                type="button"
                 onClick={() => toggleSection("soft-skills")}
-                className={`font-bold ${themeTitle} flex items-center gap-1.5 p-1 w-full text-left ${themeHover} rounded transition duration-150`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
               >
-                <span className={`${themeTextMuted} transition-transform ${activeToggles["soft-skills"] ? "" : "-rotate-90"}`}>▼</span>
-                Soft Skills & Leadership
+                <span className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center shrink-0">
+                  <Compass className="h-4 w-4" />
+                </span>
+                <span className="flex-1 leading-snug">Soft Skills & Leadership</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["soft-skills"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
               
               {activeToggles["soft-skills"] && (
@@ -586,11 +593,27 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             {/* Column 2: Expertise Technique */}
             <div className="space-y-3" id="comp-col-2">
               <button
+                type="button"
                 onClick={() => toggleSection("expertise")}
-                className={`font-bold ${themeTitle} flex items-center gap-1.5 p-1 w-full text-left ${themeHover} rounded transition duration-150`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
               >
-                <span className={`${themeTextMuted} transition-transform ${activeToggles["expertise"] ? "" : "-rotate-90"}`}>▼</span>
-                Expertise Technique & Milieux Critiques
+                <span className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center shrink-0">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="M12.5 8 10 12h4l-2.5 4" />
+                  </svg>
+                </span>
+                <span className="flex-1 leading-snug">Expertise Technique & Milieux Critiques</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["expertise"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["expertise"] && (
@@ -634,11 +657,15 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             {/* Column 3: Excellence Opérationnelle */}
             <div className="space-y-3" id="comp-col-3">
               <button
+                type="button"
                 onClick={() => toggleSection("excellence")}
-                className={`font-bold ${themeTitle} flex items-center gap-1.5 p-1 w-full text-left ${themeHover} rounded transition duration-150`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
               >
-                <span className={`${themeTextMuted} transition-transform ${activeToggles["excellence"] ? "" : "-rotate-90"}`}>▼</span>
-                Excellence Opérationnelle & Performance
+                <span className="h-8 w-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200/80 flex items-center justify-center shrink-0">
+                  <Target className="h-4 w-4" />
+                </span>
+                <span className="flex-1 leading-snug">Excellence Opérationnelle & Performance</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["excellence"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["excellence"] && (
@@ -674,11 +701,15 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             {/* Column 4: Stratégie & Transformation Digitale */}
             <div className="space-y-3" id="comp-col-4">
               <button
+                type="button"
                 onClick={() => toggleSection("transformation")}
-                className={`font-bold ${themeTitle} flex items-center gap-1.5 p-1 w-full text-left ${themeHover} rounded transition duration-150`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
               >
-                <span className={`${themeTextMuted} transition-transform ${activeToggles["transformation"] ? "" : "-rotate-90"}`}>▼</span>
-                Stratégie & Transformation Digitale
+                <span className="h-8 w-8 rounded-lg bg-sky-50 text-sky-700 border border-sky-200/80 flex items-center justify-center shrink-0">
+                  <Network className="h-4 w-4" />
+                </span>
+                <span className="flex-1 leading-snug">Stratégie & Transformation Digitale</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["transformation"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["transformation"] && (
