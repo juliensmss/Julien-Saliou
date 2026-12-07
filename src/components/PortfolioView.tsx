@@ -26,7 +26,11 @@ import {
   ArrowRight,
   Compass,
   Target,
-  Network
+  Network,
+  ClipboardList,
+  Sparkles,
+  Radio,
+  Database
 } from "lucide-react";
 import { PROJECTS } from "../data";
 import ProjectDetailsModal from "./ProjectDetailsModal";
@@ -51,10 +55,10 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
   const [searchQuery, setSearchQuery] = useState("");
   const isDarkMode = false;
   const [activeToggles, setActiveToggles] = useState<Record<string, boolean>>({
-    "soft-skills": true,
-    "expertise": true,
-    "excellence": true,
-    "transformation": true
+    "soft-skills": false,
+    "expertise": false,
+    "excellence": false,
+    "transformation": false
   });
 
   const toggleSection = (id: string) => {
@@ -527,21 +531,26 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             💎 Compétences & Expertises
           </h2>
 
+          <p className={`text-[11px] sm:text-xs ${themeTextMuted}`}>
+            Cliquez sur un pilier pour déplier le détail des compétences.
+          </p>
+
           {/* 4-Column responsive grid styled exactly like Notion's column toggles */}
-          <div className={`grid grid-cols-1 md:grid-cols-4 gap-6 text-xs sm:text-[13px] ${themeText} leading-relaxed`} id="competences-columns">
+          <div className={`grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-5 text-xs sm:text-[13px] ${themeText} leading-relaxed`} id="competences-columns">
             
             {/* Column 1: Soft Skills */}
             <div className="space-y-3" id="comp-col-1">
               <button
                 type="button"
+                aria-expanded={activeToggles["soft-skills"]}
                 onClick={() => toggleSection("soft-skills")}
-                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-2.5 w-full text-left rounded-xl border ${themeCardBorder} ${themeCardBg} hover:border-[#b1b1af] hover:bg-[#f4f4f1] transition duration-150 cursor-pointer`}
               >
                 <span className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center shrink-0">
                   <Compass className="h-4 w-4" />
                 </span>
                 <span className="flex-1 leading-snug">Soft Skills & Leadership</span>
-                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["soft-skills"] ? "" : "-rotate-90"}`}>▼</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform duration-200 ${activeToggles["soft-skills"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
               
               {activeToggles["soft-skills"] && (
@@ -594,8 +603,9 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             <div className="space-y-3" id="comp-col-2">
               <button
                 type="button"
+                aria-expanded={activeToggles["expertise"]}
                 onClick={() => toggleSection("expertise")}
-                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-2.5 w-full text-left rounded-xl border ${themeCardBorder} ${themeCardBg} hover:border-[#b1b1af] hover:bg-[#f4f4f1] transition duration-150 cursor-pointer`}
               >
                 <span className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center shrink-0">
                   <svg
@@ -613,7 +623,7 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
                   </svg>
                 </span>
                 <span className="flex-1 leading-snug">Expertise Technique & Milieux Critiques</span>
-                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["expertise"] ? "" : "-rotate-90"}`}>▼</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform duration-200 ${activeToggles["expertise"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["expertise"] && (
@@ -658,14 +668,15 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             <div className="space-y-3" id="comp-col-3">
               <button
                 type="button"
+                aria-expanded={activeToggles["excellence"]}
                 onClick={() => toggleSection("excellence")}
-                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-2.5 w-full text-left rounded-xl border ${themeCardBorder} ${themeCardBg} hover:border-[#b1b1af] hover:bg-[#f4f4f1] transition duration-150 cursor-pointer`}
               >
                 <span className="h-8 w-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200/80 flex items-center justify-center shrink-0">
                   <Target className="h-4 w-4" />
                 </span>
                 <span className="flex-1 leading-snug">Excellence Opérationnelle & Performance</span>
-                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["excellence"] ? "" : "-rotate-90"}`}>▼</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform duration-200 ${activeToggles["excellence"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["excellence"] && (
@@ -702,14 +713,15 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             <div className="space-y-3" id="comp-col-4">
               <button
                 type="button"
+                aria-expanded={activeToggles["transformation"]}
                 onClick={() => toggleSection("transformation")}
-                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-1.5 w-full text-left ${themeHover} rounded-lg transition duration-150 cursor-pointer`}
+                className={`font-bold ${themeTitle} flex items-center gap-2.5 p-2.5 w-full text-left rounded-xl border ${themeCardBorder} ${themeCardBg} hover:border-[#b1b1af] hover:bg-[#f4f4f1] transition duration-150 cursor-pointer`}
               >
                 <span className="h-8 w-8 rounded-lg bg-sky-50 text-sky-700 border border-sky-200/80 flex items-center justify-center shrink-0">
                   <Network className="h-4 w-4" />
                 </span>
                 <span className="flex-1 leading-snug">Stratégie & Transformation Digitale</span>
-                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform ${activeToggles["transformation"] ? "" : "-rotate-90"}`}>▼</span>
+                <span className={`${themeTextMuted} text-[10px] shrink-0 transition-transform duration-200 ${activeToggles["transformation"] ? "" : "-rotate-90"}`}>▼</span>
               </button>
 
               {activeToggles["transformation"] && (
@@ -767,20 +779,98 @@ export default function PortfolioView({ onNavigateToContact, onNavigateToTools }
             💻 Stack Technologique & Outils
           </h2>
 
-          <ul className={`space-y-2 text-xs sm:text-sm ${themeText} list-none pl-1 font-sans`}>
-            <li className="leading-relaxed">
-              <strong className={themeTitle}>• Méthodes & Pilotage</strong> : Lean Six Sigma (Minitab), Gestion de projet (Jira, Asana), MS Project, Suite Office Expert.
-            </li>
-            <li className="leading-relaxed">
-              <strong className={themeTitle}>• IA & Innovation</strong> : IA Générative (Prompt Engineering, LLMs), Analyse prédictive, Machine Learning appliqué à l'industrie.
-            </li>
-            <li className="leading-relaxed">
-              <strong className={themeTitle}>• Protocoles & IoT</strong> : LoRaWAN, OPC (UA/DA), Instrumentation connectée, MQTT.
-            </li>
-            <li className="leading-relaxed">
-              <strong className={themeTitle}>• Systèmes & Data</strong> : Aveva/OSIsoft PI (AF, Vision), MES/MOM, SCADA, ERP (SAP), Power BI / Tableau.
-            </li>
-          </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans" id="tech-stack-grid">
+            {[
+              {
+                id: "methods",
+                title: "Méthodes & Pilotage",
+                icon: ClipboardList,
+                badgeClass: "bg-amber-50 text-amber-700 border-amber-200/80",
+                items: [
+                  "Lean Six Sigma (Minitab)",
+                  "DMAIC / VSM",
+                  "ISO 50001",
+                  "Standard ISA-95",
+                  "HAZOP / AMDEC",
+                  "Gestion de projet (Jira, Asana)",
+                  "MS Project",
+                  "Suite Office Expert"
+                ]
+              },
+              {
+                id: "ia",
+                title: "IA, Web & Produit",
+                icon: Sparkles,
+                badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+                items: [
+                  "IA Générative (LLMs)",
+                  "Prompt Engineering",
+                  "Analyse prédictive",
+                  "Machine Learning appliqué à l'industrie",
+                  "React / TypeScript",
+                  "Node.js / Firebase (Serverless)",
+                  "API & Workflows automatisés"
+                ]
+              },
+              {
+                id: "iot",
+                title: "Automatisme, OT & IoT",
+                icon: Radio,
+                badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+                items: [
+                  "Automates (Siemens, WinCC)",
+                  "DCS & Boucles PID",
+                  "LoRaWAN",
+                  "OPC (UA/DA)",
+                  "Modbus",
+                  "MQTT",
+                  "Instrumentation connectée"
+                ]
+              },
+              {
+                id: "systems",
+                title: "Systèmes & Data",
+                icon: Database,
+                badgeClass: "bg-sky-50 text-sky-700 border-sky-200/80",
+                items: [
+                  "Aveva / OSIsoft PI (AF, Vision)",
+                  "MES / MOM",
+                  "EMS (Supervision Énergétique)",
+                  "SCADA",
+                  "ERP (SAP)",
+                  "Power BI / Tableau",
+                  "Bases NoSQL (Firestore)"
+                ]
+              }
+            ].map((group) => {
+              const Icon = group.icon;
+              return (
+                <div
+                  key={group.id}
+                  className={`rounded-xl border ${themeCardBorder} ${themeCardBg} p-4 sm:p-5 space-y-3.5 transition-colors hover:border-[#d5d5d0]`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className={`h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 ${group.badgeClass}`}>
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <h3 className={`text-sm sm:text-[15px] font-bold ${themeTitle} tracking-tight`}>
+                      {group.title}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((tool) => (
+                      <span
+                        key={tool}
+                        className="inline-flex items-center px-2.5 py-1 rounded-md border border-[#e5e5e1] bg-white text-xs font-medium text-[#37352f]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* 10. Formations & Certifications - Timeline */}
